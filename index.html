@@ -25,7 +25,8 @@ HOW TO LAUNCH ON cPANEL
          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap"
          rel="stylesheet" media="print" onload="this.media='all'">
       <link rel="stylesheet" href="assets/css/site.css">
-      <script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/visitor-tracker.js" defer></script>
       <style>
          :root {
             --ink: #1C221E;
@@ -851,17 +852,18 @@ HOW TO LAUNCH ON cPANEL
 
          .wa {
             position: fixed;
-            right: 18px;
-            bottom: 18px;
+            right: 20px;
+            bottom: 20px;
             z-index: 60;
-            background: #25D366;
+            background: linear-gradient(145deg, #31e875, #16a85a);
             color: #fff;
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
             display: grid;
             place-items: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, .3)
+            border: 2px solid rgba(255, 255, 255, .9);
+            box-shadow: 0 8px 22px rgba(18, 78, 43, .35)
          }
 
          @media(max-width:900px) {

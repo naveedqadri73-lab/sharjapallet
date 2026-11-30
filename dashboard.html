@@ -14,6 +14,20 @@
 </head>
 <body class="dashboard-page">
   <header id="shared-header"></header>
+  <section class="dashboard-login" id="dashboardLogin" aria-labelledby="loginTitle">
+    <div class="login-card">
+      <span class="eyebrow">Restricted workspace</span>
+      <h1 id="loginTitle">Admin sign in</h1>
+      <p>Sign in to create invoices, review visitor activity and manage dashboard settings.</p>
+      <form id="loginForm" novalidate>
+        <label>Admin username<input id="loginUsername" name="username" autocomplete="username" required></label>
+        <label>Password<input id="loginPassword" name="password" type="password" autocomplete="current-password" required></label>
+        <button class="btn btn-p" type="submit">Sign in</button>
+        <p class="login-message" id="loginMessage" role="alert"></p>
+      </form>
+      <small class="login-note">Local static-site access. Use server-side authentication before deploying this dashboard publicly.</small>
+    </div>
+  </section>
   <main class="dash-shell">
     <div class="wrap">
       <div class="dash-head">
@@ -22,7 +36,7 @@
           <h1>Sales, invoices &amp; eInvoicing readiness</h1>
           <p class="lead">Prepare tax invoices, track customer balances and organise the data needed for UAE eInvoicing onboarding.</p>
         </div>
-        <div class="head-actions"><button class="btn btn-p" id="newInvoiceBtn">+ New invoice</button><button class="btn btn-o" id="printBtn">Print view</button></div>
+        <div class="head-actions"><button class="btn btn-p" id="newInvoiceBtn">+ New invoice</button><button class="btn btn-o" id="printBtn">Print view</button><button class="btn btn-o" id="logoutBtn" type="button">Log out</button></div>
       </div>
 
       <div class="legal-notice"><strong>UAE compliance note:</strong> this dashboard creates local invoice drafts and does not itself transmit a structured eInvoice to the FTA. UAE eInvoicing requires an Accredited Service Provider (ASP); confirm your onboarding date, invoice fields and tax treatment with your accountant or ASP.</div>
