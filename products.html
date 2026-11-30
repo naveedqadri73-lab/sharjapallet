@@ -1,0 +1,1883 @@
+<section id="Home">
+   <!DOCTYPE html>
+   <!--
+SHARJAH PALLET - TWO PAGE SITE (Home + Products)
+HOW TO LAUNCH ON cPANEL
+1. Export this file as HTML. Save two copies: index.html and products.html
+2. In index.html delete everything between "PAGE: PRODUCTS START" and "PAGE: PRODUCTS END"
+   In products.html delete everything between "PAGE: HOME START" and "PAGE: HOME END"
+3. In BOTH files, find and replace:  #page:Products  ->  products.html      #page:Home  ->  index.html
+   In products.html only, also replace:  href="#why"  ->  href="index.html#why"   (same for #process, #faq, #contact)
+4. cPanel > File Manager > public_html > upload index.html and products.html
+5. Create public_html/images and upload hero.jpg, new-pallets.jpg, used-pallets.jpg, factory.jpg
+6. cPanel > SSL/TLS Status > Run AutoSSL
+7. Replace every PLACEHOLDER: phone, WhatsApp number, email, address, prices, licence numbers
+-->
+   <html lang="en">
+
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Sharjah Pallet | New & Used Wooden Pallets Manufacturer in Sharjah, UAE</title>
+      <meta name="description"
+         content="Sharjah Pallet manufactures and supplies new, used and heat-treated (ISPM-15) wooden pallets in Sharjah, UAE. Custom sizes, same-day delivery across the Emirates, pallet buy-back.">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link
+         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap"
+         rel="stylesheet" media="print" onload="this.media='all'">
+      <link rel="stylesheet" href="assets/css/site.css">
+      <script src="assets/js/site.js" defer></script>
+      <style>
+         :root {
+            --ink: #1C221E;
+            --wood: #C8832A;
+            --wood-d: #A5661A;
+            --cream: #F6F1E8;
+            --grey: #5F665F;
+            --line: #E2DACB;
+            --white: #fff
+         }
+
+         * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+         }
+
+         html {
+            scroll-behavior: smooth
+         }
+
+         body {
+            font-family: Inter, sans-serif;
+            color: var(--ink);
+            background: var(--white);
+            line-height: 1.6
+         }
+
+         h1,
+         h2,
+         h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1.1;
+            letter-spacing: -.01em
+         }
+
+         h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            margin-bottom: 12px
+         }
+
+         p.lead {
+            color: var(--grey);
+            max-width: 620px;
+            font-size: 17px
+         }
+
+         a {
+            color: inherit;
+            text-decoration: none
+         }
+
+         img {
+            display: block;
+            max-width: 100%
+         }
+
+         .wrap {
+            width: min(1180px, 92%);
+            margin: 0 auto
+         }
+
+         section {
+            padding: 80px 0
+         }
+
+         .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: .2s;
+            border: 2px solid transparent;
+            cursor: pointer
+         }
+
+         .btn-p {
+            background: var(--wood);
+            color: #fff
+         }
+
+         .btn-p:hover {
+            background: var(--wood-d)
+         }
+
+         .btn-o {
+            border-color: var(--ink);
+            color: var(--ink)
+         }
+
+         .btn-o:hover {
+            background: var(--ink);
+            color: #fff
+         }
+
+         .btn-w {
+            background: #fff;
+            color: var(--ink)
+         }
+
+         .btn-w:hover {
+            background: var(--cream)
+         }
+
+         .eyebrow {
+            color: var(--wood);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            font-size: 12px;
+            margin-bottom: 10px;
+            display: block
+         }
+
+         .bar {
+            background: var(--ink);
+            color: #fff;
+            font-size: 13px;
+            text-align: center;
+            padding: 9px 12px
+         }
+
+         .bar b {
+            color: var(--wood)
+         }
+
+         header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, .95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--line)
+         }
+
+         nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px
+         }
+
+         .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 20px
+         }
+
+         .logo span {
+            color: var(--wood)
+         }
+
+         .links {
+            display: flex;
+            gap: 28px;
+            font-weight: 500;
+            font-size: 15px
+         }
+
+         .links a:hover,
+         .links a.on {
+            color: var(--wood)
+         }
+
+         .navr {
+            display: flex;
+            align-items: center;
+            gap: 14px
+         }
+
+         .tel {
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            gap: 6px;
+            align-items: center
+         }
+
+         .burger {
+            display: none;
+            background: none;
+            border: 0;
+            cursor: pointer
+         }
+
+         .mob {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            padding: 10px 0 18px;
+            border-top: 1px solid var(--line)
+         }
+
+         .mob a {
+            padding: 10px 0;
+            font-weight: 500
+         }
+
+         .mob.open {
+            display: flex
+         }
+
+         .hero {
+            background: var(--cream);
+            padding: 64px 0 56px
+         }
+
+         .hero .wrap {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 48px;
+            align-items: center
+         }
+
+         .hero h1 {
+            font-size: clamp(36px, 5.2vw, 62px);
+            margin-bottom: 18px
+         }
+
+         .hero h1 em {
+            font-style: normal;
+            color: var(--wood)
+         }
+
+         .hero p {
+            font-size: 18px;
+            color: var(--grey);
+            max-width: 540px;
+            margin-bottom: 28px
+         }
+
+         .cta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 22px
+         }
+
+         .proof {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--grey)
+         }
+
+         .stars {
+            color: var(--wood);
+            letter-spacing: 2px
+         }
+
+         .pic {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #E9C58E;
+            box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .45);
+            aspect-ratio: 4/3
+         }
+
+         .pic img,
+         .pic svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0
+         }
+
+         .pic.wide {
+            aspect-ratio: 16/9
+         }
+
+         .chip {
+            position: absolute;
+            left: 16px;
+            bottom: 16px;
+            background: #fff;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+            display: flex;
+            gap: 8px;
+            align-items: center
+         }
+
+         .strip {
+            background: var(--ink);
+            color: #fff;
+            padding: 26px 0
+         }
+
+         .strip .wrap {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center
+         }
+
+         .strip b {
+            display: block;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 30px;
+            color: var(--wood)
+         }
+
+         .strip small {
+            font-size: 13px;
+            color: #C9CFC9
+         }
+
+         .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 36px
+         }
+
+         .grid.g4 {
+            grid-template-columns: repeat(4, 1fr)
+         }
+
+         .card {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            overflow: hidden;
+            background: #fff;
+            transition: .2s;
+            display: flex;
+            flex-direction: column
+         }
+
+         .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .3)
+         }
+
+         .card .pic {
+            border-radius: 0;
+            aspect-ratio: 4/3;
+            box-shadow: none
+         }
+
+         .card .body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1
+         }
+
+         .card h3 {
+            font-size: 19px
+         }
+
+         .card ul {
+            list-style: none;
+            font-size: 14px;
+            color: var(--grey)
+         }
+
+         .card li {
+            padding: 3px 0 3px 18px;
+            position: relative
+         }
+
+         .card li:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 11px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--wood)
+         }
+
+         .price {
+            margin-top: auto;
+            padding-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--line)
+         }
+
+         .price b {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px
+         }
+
+         .price small {
+            color: var(--grey);
+            font-size: 12px
+         }
+
+         .tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--ink);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 9px;
+            border-radius: 6px;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            z-index: 2
+         }
+
+         .tag.u {
+            background: var(--wood)
+         }
+
+         .why {
+            background: var(--cream)
+         }
+
+         .why .wrap,
+         .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center
+         }
+
+         .feats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin-top: 28px
+         }
+
+         .feat {
+            display: flex;
+            gap: 12px
+         }
+
+         .ico {
+            flex: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: #fff;
+            border: 1px solid var(--line);
+            display: grid;
+            place-items: center;
+            color: var(--wood)
+         }
+
+         .feat h3 {
+            font-size: 16px;
+            margin-bottom: 3px
+         }
+
+         .feat p {
+            font-size: 14px;
+            color: var(--grey)
+         }
+
+         .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 36px
+         }
+
+         .step {
+            padding: 24px;
+            border-radius: 14px;
+            background: var(--cream)
+         }
+
+         .step b {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 40px;
+            color: var(--wood);
+            display: block;
+            line-height: 1;
+            margin-bottom: 10px
+         }
+
+         .step h3 {
+            font-size: 17px;
+            margin-bottom: 6px
+         }
+
+         .step p {
+            font-size: 14px;
+            color: var(--grey)
+         }
+
+         .inds {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px
+         }
+
+         .inds span {
+            background: #fff;
+            border: 1px solid var(--line);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 500
+         }
+
+         .revs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 36px
+         }
+
+         .rev {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 26px
+         }
+
+         .rev p {
+            font-size: 15px;
+            margin: 10px 0 16px
+         }
+
+         .rev b {
+            display: block;
+            font-size: 14px
+         }
+
+         .rev small {
+            color: var(--grey);
+            font-size: 13px
+         }
+
+         .faq {
+            max-width: 780px;
+            margin: 30px auto 0
+         }
+
+         .q {
+            border-bottom: 1px solid var(--line)
+         }
+
+         .q button {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: 0;
+            padding: 18px 0;
+            font: 600 16px Inter, sans-serif;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            color: var(--ink)
+         }
+
+         .q button svg {
+            transition: .2s;
+            flex: none
+         }
+
+         .q.open button svg {
+            transform: rotate(45deg)
+         }
+
+         .a {
+            display: none;
+            padding: 0 0 18px;
+            color: var(--grey);
+            font-size: 15px
+         }
+
+         .q.open .a {
+            display: block
+         }
+
+         .contact {
+            background: var(--ink);
+            color: #fff
+         }
+
+         .contact .wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start
+         }
+
+         .contact h2 {
+            color: #fff
+         }
+
+         .contact p {
+            color: #C9CFC9
+         }
+
+         .info {
+            display: grid;
+            gap: 16px;
+            margin-top: 28px
+         }
+
+         .info div {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            font-size: 15px
+         }
+
+         .info svg {
+            flex: none;
+            color: var(--wood);
+            margin-top: 3px
+         }
+
+         .form {
+            background: #fff;
+            color: var(--ink);
+            border-radius: 16px;
+            padding: 28px
+         }
+
+         .form h3 {
+            font-size: 20px;
+            margin-bottom: 6px
+         }
+
+         .form label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 14px 0 6px
+         }
+
+         .form input,
+         .form select,
+         .form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            font: 15px Inter, sans-serif;
+            background: var(--cream)
+         }
+
+         .form .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+         }
+
+         .form .btn {
+            width: 100%;
+            justify-content: center;
+            margin-top: 18px
+         }
+
+         .note {
+            font-size: 12px;
+            color: var(--grey);
+            margin-top: 10px;
+            text-align: center
+         }
+
+         /* products page */
+         .ph {
+            background: var(--cream);
+            padding: 0 0 48px
+         }
+
+         .ph h1 {
+            font-size: clamp(34px, 4.6vw, 54px);
+            margin-bottom: 14px
+         }
+
+         .crumb {
+            font-size: 13px;
+            color: var(--grey);
+            margin-bottom: 14px
+         }
+
+         .crumb a:hover {
+            color: var(--wood)
+         }
+
+         .tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 26px
+         }
+
+         .tabs a {
+            padding: 9px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: #fff;
+            font-size: 14px;
+            font-weight: 500
+         }
+
+         .tabs a:hover {
+            border-color: var(--wood);
+            color: var(--wood)
+         }
+
+         .sub {
+            padding: 56px 0;
+            border-top: 1px solid var(--line)
+         }
+
+         .sub h2 {
+            font-size: clamp(24px, 3vw, 32px)
+         }
+
+         .tbl {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 28px;
+            font-size: 14px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden
+         }
+
+         .tbl th,
+         .tbl td {
+            padding: 13px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--line)
+         }
+
+         .tbl th {
+            background: var(--cream);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: .06em
+         }
+
+         .tbl tr:last-child td {
+            border: 0
+         }
+
+         .tbl td b {
+            color: var(--wood)
+         }
+
+         .tblwrap {
+            overflow-x: auto
+         }
+
+         .band {
+            background: var(--wood);
+            color: #fff;
+            padding: 56px 0;
+            text-align: center
+         }
+
+         .band h2 {
+            color: #fff
+         }
+
+         .band p {
+            color: #FBEAD3;
+            max-width: 600px;
+            margin: 0 auto 24px
+         }
+
+         footer {
+            background: #121613;
+            color: #B9C0B9;
+            padding: 56px 0 28px;
+            font-size: 14px
+         }
+
+         .fcols {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.4fr;
+            gap: 36px;
+            margin-bottom: 40px
+         }
+
+         footer h4 {
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 12px;
+            font-size: 15px
+         }
+
+         footer a {
+            display: block;
+            padding: 4px 0
+         }
+
+         footer a:hover {
+            color: var(--wood)
+         }
+
+         .fb {
+            border-top: 1px solid #2A302B;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 13px
+         }
+
+         .wa {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 60;
+            background: #25D366;
+            color: #fff;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3)
+         }
+
+         @media(max-width:900px) {
+
+            .links,
+            .tel {
+               display: none
+            }
+
+            .burger {
+               display: block
+            }
+
+            .hero .wrap,
+            .why .wrap,
+            .contact .wrap,
+            .two {
+               grid-template-columns: 1fr
+            }
+
+            .hero {
+               padding: 36px 0 44px
+            }
+
+            .hero .pic {
+               order: 2;
+               aspect-ratio: 16/10
+            }
+
+            .grid,
+            .grid.g4,
+            .steps {
+               grid-template-columns: 1fr 1fr
+            }
+
+            .revs {
+               grid-template-columns: 1fr
+            }
+
+            .strip .wrap {
+               grid-template-columns: 1fr 1fr
+            }
+
+            .fcols {
+               grid-template-columns: 1fr 1fr
+            }
+
+            section {
+               padding: 56px 0
+            }
+         }
+
+         @media(max-width:560px) {
+
+            .grid,
+            .grid.g4,
+            .steps,
+            .feats,
+            .form .row,
+            .fcols {
+               grid-template-columns: 1fr
+            }
+
+            .hero h1 {
+               font-size: 34px
+            }
+         }
+      </style>
+   </head>
+
+   <body>
+
+      <svg width="0" height="0" style="position:absolute">
+         <symbol id="pallet" viewBox="0 0 400 240">
+            <g fill="#D9A25B" stroke="#8A5A22" stroke-width="3">
+               <rect x="20" y="40" width="360" height="22" rx="3" />
+               <rect x="20" y="72" width="360" height="22" rx="3" />
+               <rect x="20" y="104" width="360" height="22" rx="3" />
+               <rect x="20" y="136" width="360" height="22" rx="3" />
+               <rect x="30" y="160" width="60" height="34" fill="#B47A33" />
+               <rect x="170" y="160" width="60" height="34" fill="#B47A33" />
+               <rect x="310" y="160" width="60" height="34" fill="#B47A33" />
+               <rect x="20" y="196" width="360" height="18" rx="3" fill="#C78F45" />
+            </g>
+         </symbol>
+         <symbol id="ph" viewBox="0 0 24 24">
+            <path
+               d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2z" />
+         </symbol>
+         <symbol id="wa" viewBox="0 0 24 24">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l2-5a8.4 8.4 0 1 1 16-4.5z" />
+         </symbol>
+         <symbol id="plus" viewBox="0 0 24 24">
+            <path d="M12 5v14M5 12h14" />
+         </symbol>
+      </svg>
+
+      <!-- ============ PAGE: HOME START ============ -->
+</section>
+<section id="Home">
+   <div class="bar">Serving Sharjah, Dubai, Ajman &amp; all UAE &nbsp;|&nbsp; <b>Same-day delivery</b> on stock sizes
+      &nbsp;|&nbsp; ISPM-15 heat-treated export pallets</div>
+
+   <header>
+      <div class="wrap">
+         <nav>
+            <a class="logo" href="#page:Home"><svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+                  <rect x="2" y="6" width="26" height="4" rx="1" fill="#C8832A" />
+                  <rect x="2" y="13" width="26" height="4" rx="1" fill="#C8832A" />
+                  <rect x="2" y="20" width="26" height="4" rx="1" fill="#1C221E" />
+                  <rect x="4" y="24" width="5" height="3" fill="#1C221E" />
+                  <rect x="21" y="24" width="5" height="3" fill="#1C221E" />
+               </svg>Sharjah<span>Pallet</span></a>
+            <div class="links"><a href="#page:Home" class="on">Home</a><a href="products.html">Products</a><a
+                  href="index.html#why">Why Us</a><a href="#process">How It Works</a><a href="index.html#faq">FAQ</a><a
+                  href="index.html#contact">Contact</a></div>
+            <div class="navr">
+               <a class="tel" href="tel:+97165000000"><svg width="16" height="16" fill="none" stroke="currentColor"
+                     stroke-width="2">
+                     <use href="#ph" />
+                  </svg>+971 6 XXX XXXX</a>
+               <a class="btn btn-p" href="index.html#contact">Get a Quote</a>
+               <button class="burger" aria-label="Menu"
+                  onclick="this.closest('header').querySelector('.mob').classList.toggle('open')"><svg width="26"
+                     height="26" viewBox="0 0 24 24" fill="none" stroke="#1C221E" stroke-width="2">
+                     <path d="M3 6h18M3 12h18M3 18h18" />
+                  </svg></button>
+            </div>
+         </nav>
+         <div class="mob"><a href="index.html">Home</a><a href="products.html">Products</a><a href="index.html#why">Why Us</a><a
+               href="index.html#process">How It Works</a><a href="index.html#faq">FAQ</a><a
+               href="index.html#contact">Contact</a><a href="tel:+97165000000">Call +971 6 XXX XXXX</a></div>
+      </div>
+   </header>
+
+   <section class="hero" id="top">
+      <div class="wrap">
+         <div>
+            <span class="eyebrow">Wooden pallet manufacturer, Sharjah Industrial Area</span>
+            <h1>New &amp; used wooden pallets, <em>built in Sharjah</em>, delivered across the UAE.</h1>
+            <p>We manufacture new pine pallets to any size, recondition used pallets to Grade A and B, and supply
+               ISPM-15 heat-treated export pallets. Trade prices, bulk stock, and trucks on the road every day.</p>
+            <div class="cta"><a class="btn btn-p" href="index.html#contact">Get a Quote in 1 Hour</a><a
+                  class="btn btn-o" href="products.html">View Products &amp; Prices</a></div>
+            <div class="proof"><span class="stars">★★★★★</span> 4.8 rating from 120+ business customers (placeholder) ·
+               50,000+ pallets supplied per year</div>
+         </div>
+         <div class="pic">
+            <svg viewBox="0 0 400 300">
+               <rect width="400" height="300" fill="#E9C58E" />
+               <use href="#pallet" x="20" y="130" width="360" height="200" />
+               <use href="#pallet" x="20" y="40" width="360" height="200" />
+               <use href="#pallet" x="20" y="-50" width="360" height="200" />
+            </svg>
+            <img src="images/hero.jpg" alt="Stacked new wooden pallets in the Sharjah Pallet yard"
+               onerror="this.remove()">
+            <div class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8832A"
+                  stroke-width="2">
+                  <path d="M20 6 9 17l-5-5" />
+               </svg>In stock: Euro, Standard &amp; Custom sizes</div>
+         </div>
+      </div>
+   </section>
+
+   <div class="strip">
+      <div class="wrap">
+         <div><b>50,000+</b><small>Pallets supplied yearly</small></div>
+         <div><b>24 hrs</b><small>Delivery on stock sizes</small></div>
+         <div><b>ISPM-15</b><small>Heat-treated &amp; stamped</small></div>
+         <div><b>Any size</b><small>Custom pallets &amp; crates</small></div>
+      </div>
+   </div>
+
+   <section id="products">
+      <div class="wrap">
+         <span class="eyebrow">Products</span>
+         <h2>Pallets for every load, budget and destination</h2>
+         <p class="lead">New, used and heat-treated export pallets, made and stocked in Sharjah. Full range, sizes and
+            trade prices on the products page.</p>
+         <div class="grid">
+            <a class="card" href="products.html">
+               <div class="pic"><span class="tag">New</span><svg viewBox="0 0 400 300">
+                     <rect width="400" height="300" fill="#F1D9B4" />
+                     <use href="#pallet" x="20" y="60" width="360" height="200" />
+                  </svg><img src="images/new-pallets.jpg" alt="New pine wooden pallets" onerror="this.remove()"></div>
+               <div class="body">
+                  <h3>New Wooden Pallets</h3>
+                  <ul>
+                     <li>Euro 1200 × 800 and Standard 1200 × 1000</li>
+                     <li>Kiln-dried pine, up to 1,500 kg load</li>
+                     <li>Custom sizes in 3-5 days</li>
+                  </ul>
+                  <div class="price"><b>From AED 55</b><small>per pallet (placeholder)</small></div>
+               </div>
+            </a>
+            <a class="card" href="products.html">
+               <div class="pic"><span class="tag u">Used</span><svg viewBox="0 0 400 300">
+                     <rect width="400" height="300" fill="#D8C3A3" />
+                     <use href="#pallet" x="20" y="60" width="360" height="200" opacity=".85" />
+                  </svg><img src="images/used-pallets.jpg" alt="Reconditioned used wooden pallets"
+                     onerror="this.remove()"></div>
+               <div class="body">
+                  <h3>Used &amp; Reconditioned</h3>
+                  <ul>
+                     <li>Grade A: repaired, like-new</li>
+                     <li>Grade B: sound, light wear, lowest cost</li>
+                     <li>Inspected and sorted in our yard</li>
+                  </ul>
+                  <div class="price"><b>From AED 25</b><small>per pallet (placeholder)</small></div>
+               </div>
+            </a>
+            <a class="card" href="products.html">
+               <div class="pic"><span class="tag">Export</span><svg viewBox="0 0 400 300">
+                     <rect width="400" height="300" fill="#E4C08A" />
+                     <use href="#pallet" x="20" y="60" width="360" height="200" />
+                     <circle cx="330" cy="70" r="34" fill="none" stroke="#1C221E" stroke-width="4" /><text x="330"
+                        y="76" font-size="16" font-family="Arial" font-weight="700" text-anchor="middle"
+                        fill="#1C221E">HT</text>
+                  </svg><img src="images/factory.jpg" alt="Heat-treated ISPM-15 export pallets" onerror="this.remove()">
+               </div>
+               <div class="body">
+                  <h3>Heat-Treated Export</h3>
+                  <ul>
+                     <li>ISPM-15 certified, IPPC stamped</li>
+                     <li>Accepted by GCC, EU and US ports</li>
+                     <li>Certificate with every order</li>
+                  </ul>
+                  <div class="price"><b>From AED 70</b><small>per pallet (placeholder)</small></div>
+               </div>
+            </a>
+         </div>
+         <div style="text-align:center;margin-top:34px"><a class="btn btn-o" href="products.html">See all products,
+               sizes &amp; prices →</a></div>
+      </div>
+   </section>
+
+   <section class="why" id="why">
+      <div class="wrap">
+         <div class="pic wide">
+            <svg viewBox="0 0 400 225">
+               <rect width="400" height="225" fill="#D8B37E" />
+               <rect x="0" y="150" width="400" height="75" fill="#A77A44" />
+               <use href="#pallet" x="10" y="80" width="180" height="100" />
+               <use href="#pallet" x="10" y="30" width="180" height="100" />
+               <use href="#pallet" x="210" y="80" width="180" height="100" />
+            </svg>
+            <img src="images/factory.jpg" alt="Inside the Sharjah Pallet manufacturing workshop"
+               onerror="this.remove()">
+            <div class="chip">Our workshop, Industrial Area 10, Sharjah (placeholder)</div>
+         </div>
+         <div>
+            <span class="eyebrow">Why Sharjah Pallet</span>
+            <h2>Made here. Stocked here. Delivered today.</h2>
+            <p class="lead">Importers wait weeks for containers. We cut, nail and heat-treat on site in Sharjah, so
+               stock sizes leave our yard within 24 hours and custom sizes within 3-5 working days.</p>
+            <div class="feats">
+               <div class="feat">
+                  <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path
+                           d="M3 7h13v10H3zM16 10h4l2 3v4h-6zM7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
+                     </svg></div>
+                  <div>
+                     <h3>Own delivery fleet</h3>
+                     <p>Trucks to Sharjah, Dubai, Ajman, Umm Al Quwain, RAK and Abu Dhabi.</p>
+                  </div>
+               </div>
+               <div class="feat">
+                  <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <path d="m9 12 2 2 4-4" />
+                     </svg></div>
+                  <div>
+                     <h3>ISPM-15 certified</h3>
+                     <p>In-house heat treatment chamber, IPPC stamp and certificate with every export batch.</p>
+                  </div>
+               </div>
+               <div class="feat">
+                  <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M2 12h20M12 2v20M5 5l14 14M19 5 5 19" />
+                     </svg></div>
+                  <div>
+                     <h3>Any size, any load</h3>
+                     <p>Send a drawing or dimensions; we build to spec with 2-way or 4-way entry.</p>
+                  </div>
+               </div>
+               <div class="feat">
+                  <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M21 12a9 9 0 1 1-3-6.7" />
+                        <path d="M21 3v6h-6" />
+                     </svg></div>
+                  <div>
+                     <h3>Buy-back &amp; recycling</h3>
+                     <p>We collect your surplus or damaged pallets and credit them against new orders.</p>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <section id="process">
+      <div class="wrap">
+         <span class="eyebrow">How it works</span>
+         <h2>From enquiry to pallets on your dock in four steps</h2>
+         <div class="steps">
+            <div class="step"><b>01</b>
+               <h3>Send your requirement</h3>
+               <p>Size, quantity, new or used, export or local. WhatsApp a photo if easier.</p>
+            </div>
+            <div class="step"><b>02</b>
+               <h3>Quote within 1 hour</h3>
+               <p>Written quote with unit price, delivery charge and lead time during working hours.</p>
+            </div>
+            <div class="step"><b>03</b>
+               <h3>Production or pick</h3>
+               <p>Stock sizes are picked same day; custom sizes are built in 3-5 working days.</p>
+            </div>
+            <div class="step"><b>04</b>
+               <h3>Delivery &amp; invoice</h3>
+               <p>Our truck delivers with a VAT invoice and, for export, the ISPM-15 certificate.</p>
+            </div>
+         </div>
+         <h3 style="margin-top:48px;font-size:20px">Industries we supply</h3>
+         <div class="inds"><span>Logistics &amp; 3PL</span><span>Food &amp; beverage</span><span>Building
+               materials</span><span>Chemicals &amp; lubricants</span><span>Steel &amp; aluminium</span><span>Printing
+               &amp; packaging</span><span>Furniture</span><span>Free zone exporters</span><span>Supermarkets &amp;
+               FMCG</span></div>
+      </div>
+   </section>
+
+   <section style="background:var(--cream)">
+      <div class="wrap">
+         <span class="eyebrow">Customer reviews</span>
+         <h2>Trusted by warehouses across the Northern Emirates</h2>
+         <div class="revs">
+            <div class="rev"><span class="stars">★★★★★</span>
+               <p>"We switched from an importer to Sharjah Pallet and cut our lead time from three weeks to one day.
+                  Quality has been consistent across 2,000+ pallets."</p><b>Warehouse Manager, 3PL
+                  company</b><small>Sharjah Airport Free Zone (placeholder)</small>
+            </div>
+            <div class="rev"><span class="stars">★★★★★</span>
+               <p>"Heat-treated pallets with certificates ready for our shipments to Saudi and Europe. No customs issues
+                  on any shipment."</p><b>Export Coordinator, building materials</b><small>Hamriyah Free Zone
+                  (placeholder)</small>
+            </div>
+            <div class="rev"><span class="stars">★★★★★</span>
+               <p>"Grade A used pallets at nearly half the cost of new, and they collect our broken ones.
+                  Straightforward people to deal with."</p><b>Operations Head, FMCG distributor</b><small>Dubai
+                  Investment Park (placeholder)</small>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <section id="faq">
+      <div class="wrap">
+         <span class="eyebrow">FAQ</span>
+         <h2 style="text-align:center">Common questions</h2>
+         <div class="faq">
+            <div class="q open"><button onclick="t(this)">What is the minimum order quantity?<svg width="18" height="18"
+                     stroke="currentColor" stroke-width="2" fill="none">
+                     <use href="#plus" />
+                  </svg></button>
+               <div class="a">50 pallets for delivery within Sharjah, Dubai and Ajman. Any quantity can be collected
+                  from our yard. Larger minimums may apply for Abu Dhabi and Al Ain deliveries.</div>
+            </div>
+            <div class="q"><button onclick="t(this)">How fast can you deliver?<svg width="18" height="18"
+                     stroke="currentColor" stroke-width="2" fill="none">
+                     <use href="#plus" />
+                  </svg></button>
+               <div class="a">Euro (1200 × 800), Standard (1200 × 1000) and Grade A used pallets are kept in stock and
+                  delivered within 24 hours. Custom sizes take 3-5 working days; heat treatment adds one day.</div>
+            </div>
+            <div class="q"><button onclick="t(this)">Are your export pallets ISPM-15 compliant?<svg width="18"
+                     height="18" stroke="currentColor" stroke-width="2" fill="none">
+                     <use href="#plus" />
+                  </svg></button>
+               <div class="a">Yes. Pallets are heat-treated to 56°C core temperature for 30 minutes in our own chamber,
+                  stamped with the IPPC mark and supplied with a treatment certificate for customs.</div>
+            </div>
+            <div class="q"><button onclick="t(this)">What is the difference between Grade A and Grade B used
+                  pallets?<svg width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                     <use href="#plus" />
+                  </svg></button>
+               <div class="a">Grade A pallets are clean, fully repaired with no broken boards, suitable for racking and
+                  customer-facing deliveries. Grade B pallets are structurally sound but show wear, stains or replaced
+                  boards; best for internal use and one-way shipments.</div>
+            </div>
+            <div class="q"><button onclick="t(this)">Do you buy used pallets?<svg width="18" height="18"
+                     stroke="currentColor" stroke-width="2" fill="none">
+                     <use href="#plus" />
+                  </svg></button>
+               <div class="a">Yes. Send photos and quantity on WhatsApp and we will quote a collection price or a credit
+                  against your next order of new pallets.</div>
+            </div>
+            <div class="q"><button onclick="t(this)">What payment terms do you offer?<svg width="18" height="18"
+                     stroke="currentColor" stroke-width="2" fill="none">
+                     <use href="#plus" />
+                  </svg></button>
+               <div class="a">Cash, bank transfer or card on first orders. 30-day credit accounts are available for
+                  registered UAE companies after the second order, subject to trade licence and approval.</div>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <section class="contact" id="contact">
+      <div class="wrap">
+         <div>
+            <span class="eyebrow">Get a quote</span>
+            <h2>Tell us the size and quantity. We reply within the hour.</h2>
+            <p>Saturday to Thursday, 7:30 am to 6:00 pm. Yard collection and urgent orders by arrangement on Fridays.
+            </p>
+            <div class="info">
+               <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                     <path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0z" />
+                     <circle cx="12" cy="10" r="3" />
+                  </svg><span>Sharjah Pallet Industry LLC, Industrial Area 10, Sharjah, United Arab Emirates
+                     (placeholder address)</span></div>
+               <div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                     <use href="#ph" />
+                  </svg><a href="tel:+97165000000">+971 6 XXX XXXX</a></div>
+               <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                     <path d="M4 4h16v16H4z" />
+                     <path d="m4 7 8 6 8-6" />
+                  </svg><a href="mailto:info@sharjahpallet.com">info@sharjahpallet.com</a></div>
+               <div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                     <use href="#wa" />
+                  </svg><a href="https://wa.me/9715XXXXXXXX">WhatsApp +971 5X XXX XXXX</a></div>
+            </div>
+         </div>
+         <form class="form" onsubmit="return send(event,this)">
+            <h3>Request a quote</h3>
+            <p style="color:var(--grey);font-size:14px">Opens your email app with the details filled in.</p>
+            <div class="row">
+               <div><label>Company</label><input name="Company" required placeholder="Your company"></div>
+               <div><label>Phone / WhatsApp</label><input name="Phone" required placeholder="+971"></div>
+            </div>
+            <div class="row">
+               <div><label>Pallet type</label><select name="Pallet type">
+                     <option>New Euro 1200 × 800</option>
+                     <option>New Standard 1200 × 1000</option>
+                     <option>Used Grade A</option>
+                     <option>Used Grade B</option>
+                     <option>Heat-treated export</option>
+                     <option>Custom size</option>
+                  </select></div>
+               <div><label>Quantity</label><input name="Quantity" type="number" placeholder="e.g. 200"></div>
+            </div>
+            <label>Delivery location &amp; notes</label><textarea name="Notes" rows="3"
+               placeholder="Area, required date, custom dimensions..."></textarea>
+            <button class="btn btn-p" type="submit">Send Quote Request</button>
+            <p class="note">Or WhatsApp a photo of the pallet you need and we will match it.</p>
+         </form>
+      </div>
+   </section>
+
+   <footer>
+      <div class="wrap">
+         <div class="fcols">
+            <div>
+               <div class="logo" style="color:#fff;margin-bottom:12px">Sharjah<span>Pallet</span></div>
+               <p>Manufacturer and supplier of new, used and heat-treated wooden pallets in Sharjah, UAE. Serving
+                  warehouses, factories and exporters across all seven Emirates since 2026.</p>
+            </div>
+            <div>
+               <h4>Products</h4><a href="products.html">New Euro pallets</a><a href="products.html">New standard
+                  pallets</a><a href="products.html">Used pallets</a><a href="products.html">Heat-treated export</a><a
+                  href="products.html#other">Crates &amp; custom</a>
+            </div>
+            <div>
+               <h4>Company</h4><a href="index.html">Home</a><a href="index.html#why">Why us</a><a href="index.html#process">
+                  How it
+                  works</a><a href="index.html#faq">FAQ</a><a href="index.html#contact">Contact</a>
+            </div>
+            <div>
+               <h4>Contact</h4><a href="tel:+97165000000">+971 6 XXX XXXX</a><a
+                  href="mailto:info@sharjahpallet.com">info@sharjahpallet.com</a><a href="#contact">Industrial Area 10,
+                  Sharjah, UAE</a><a href="index.html#contact">Sat-Thu 7:30 am - 6:00 pm</a>
+            </div>
+         </div>
+         <div class="fb"><span>© 2026 Sharjah Pallet Industry LLC. All rights reserved.</span><span>Trade Licence No.
+               XXXXXX (placeholder) · VAT TRN XXXXXXXXXXXXXXX (placeholder)</span></div>
+      </div>
+   </footer>
+   <!-- ============ PAGE: HOME END ============ -->
+
+   <!-- ============ PAGE: PRODUCTS START ============ -->
+</section>
+<section id="Products">
+   <div class="bar">Serving Sharjah, Dubai, Ajman &amp; all UAE &nbsp;|&nbsp; <b>Same-day delivery</b> on stock sizes
+      &nbsp;|&nbsp; ISPM-15 heat-treated export pallets</div>
+
+   <header>
+      <div class="wrap">
+         <nav>
+            <a class="logo" href="#page:Home"><svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+                  <rect x="2" y="6" width="26" height="4" rx="1" fill="#C8832A" />
+                  <rect x="2" y="13" width="26" height="4" rx="1" fill="#C8832A" />
+                  <rect x="2" y="20" width="26" height="4" rx="1" fill="#1C221E" />
+                  <rect x="4" y="24" width="5" height="3" fill="#1C221E" />
+                  <rect x="21" y="24" width="5" height="3" fill="#1C221E" />
+               </svg>Sharjah<span>Pallet</span></a>
+            <div class="links"><a href="index.html">Home</a><a href="products.html" class="on">Products</a><a
+                  href="index.html#why">Why Us</a><a href="index.html#process">How It Works</a><a
+                  href="index.html#faq">FAQ</a><a href="index.html#contact">Contact</a></div>
+            <div class="navr">
+               <a class="tel" href="tel:+97165000000"><svg width="16" height="16" fill="none" stroke="currentColor"
+                     stroke-width="2">
+                     <use href="#ph" />
+                  </svg>+971 6 XXX XXXX</a>
+               <a class="btn btn-p" href="#quote">Get a Quote</a>
+               <button class="burger" aria-label="Menu"
+                  onclick="this.closest('header').querySelector('.mob').classList.toggle('open')"><svg width="26"
+                     height="26" viewBox="0 0 24 24" fill="none" stroke="#1C221E" stroke-width="2">
+                     <path d="M3 6h18M3 12h18M3 18h18" />
+                  </svg></button>
+            </div>
+         </nav>
+         <div class="mob"><a href="index.html">Home</a><a href="products.html">Products</a><a href="index.html#why">Why Us</a><a
+               href="index.html#process">How It Works</a><a href="index.html#faq">FAQ</a><a
+               href="index.html#contact">Contact</a><a href="tel:+97165000000">Call +971 6 XXX XXXX</a></div>
+      </div>
+   </header>
+
+   <div class="ph">
+      <div class="wrap">
+         <div class="crumb"><a href="index.html">Home</a> &nbsp;›&nbsp; Products</div>
+         <h1>Wooden pallets, crates and packaging. Made in Sharjah.</h1>
+         <p class="lead">Every pallet below is manufactured or reconditioned in our own workshop in Sharjah Industrial
+            Area. Prices are indicative trade prices excl. 5% VAT and depend on quantity; send your requirement for a
+            firm quote within the hour.</p>
+         <div class="tabs"><a href="#new">New pallets</a><a href="#used">Used pallets</a><a href="#euro">Euro pallets</a><a
+               href="#export">Heat-treated export</a><a href="#plastic">Plastic pallets</a><a href="#furniture">Pallet furniture</a><a
+               href="#decor">Event decor</a><a href="#other">Crates &amp; other</a><a href="#specs">Size &amp; price table</a><a
+               href="#custom">Custom pallets</a></div>
+      </div>
+   </div>
+
+   <section class="sub" id="new" style="border:0">
+      <div class="wrap">
+         <span class="eyebrow">New pallets</span>
+         <h2>New pine pallets, kiln-dried and nailed to spec</h2>
+         <p class="lead">Built from fresh kiln-dried pine with ring-shank nails. Choose 2-way or 4-way entry, standard
+            or heavy-duty deck boards. All new pallets can be heat-treated for export.</p>
+         <div class="grid g4">
+            <div class="card">
+               <div class="pic"><span class="tag">Best seller</span><svg viewBox="0 0 400 300">
+                     <rect width="400" height="300" fill="#F1D9B4" />
+                     <use href="#pallet" x="20" y="60" width="360" height="200" />
+                  </svg><img src="images/new-pallets.jpg" alt="New Euro pallet 1200 x 800" onerror="this.remove()">
+               </div>
+               <div class="body">
+                  <h3>Euro Pallet EPAL-style</h3>
+                  <ul>
+                     <li>1200 × 800 × 144 mm</li>
+                     <li>4-way entry, 9 blocks</li>
+                     <li>1,000 kg dynamic / 4,000 kg static</li>
+                     <li>Fits Euro racking and trucks</li>
+                  </ul>
+                  <div class="price"><b>From AED 55</b><small>placeholder</small></div>
+               </div>
+            </div>
+            <div class="card">
+               <div class="pic"><span class="tag">New</span><svg viewBox="0 0 400 300">
+                     <rect width="400" height="300" fill="#EBCB9A" />
+                     <use href="#pallet" x="20" y="60" width="360" height="200" />
+                  </svg><img src="images/new-pallets.jpg" alt="New standard pallet 1200 x 1000" onerror="this.remove()">
+               </div>
+               <div class="body">
+                  <h3>Standard Pallet</h3>
+                  <ul>
+                     <li>1200 × 1000 × 150 mm</li>
+                     <li>4-way entry, 9 blocks</li>
+                     <li>1,200 kg dynamic / 4,500 kg static</li>
+                     <li>Most common UAE warehouse size</li>
+                  </ul>
+                  <div class="price"><b>From AED 60</b><small>placeholder</small></div>
+               </div>
+            </div>
+            <div class="card">
+               <div class="pic"><span class="tag">New</span><svg viewBox="0 0 400 300">
+                     <rect width="400" height="300" fill="#E7C796" />
+                     <use href="#pallet" x="40" y="60" width="320" height="200" />
+                  </svg><img src="images/new-pallets.jpg" alt="New square pallet 1100 x 1100" onerror="this.remove()">
+               </div>
+               <div class="body">
+                  <h3>Square Pallet</h3>
+                  <ul>
+                     <li>1100 × 1100 × 150 mm</li>
+                     <li>4-way entry, 9 blocks</li>
+                     <li>1,200 kg dynamic load</li>
+                     <li>Preferred for sea containers to Asia</li>
+                  </ul>
+                  <div class="price"><b>From AED 62</b><small>placeholder</small></div>
+               </div>
+            </div>
+            <div class="card">
+               <div class="pic"><span class="tag">Heavy duty</span><svg viewBox="0 0 400 300">
+                     <rect width="400" height="300" fill="#DDB97F" />
+                     <use href="#pallet" x="20" y="60" width="360" height="200" />
+                  </svg><img src="images/hero.jpg" alt="Heavy-duty wooden pallet" onerror="this.remove()"></div>
+               <div class="body">
+                  <h3>Heavy-Duty Pallet</h3>
+                  <ul>
+                     <li>Any size, 22 mm thick boards</li>
+                     <li>Full perimeter base, 2-way or 4-way</li>
+                     <li>Up to 2,000 kg dynamic load</li>
+                     <li>For steel, stone, machinery, drums</li>
+                  </ul>
+                  <div class="price"><b>From AED 85</b><small>placeholder</small></div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <section class="sub" id="used" style="background:var(--cream)">
+      <div class="wrap">
+         <span class="eyebrow">Used pallets</span>
+         <h2>Reconditioned used pallets, graded and guaranteed sound</h2>
+         <p class="lead">Every used pallet is inspected, repaired with new boards where needed, and sorted by grade in
+            our yard. Roughly half the cost of new, ready same day.</p>
+         <div class="grid">
+            <div class="card">
+               <div class="pic"><span class="tag u">Grade A</span><svg viewBox="0 0 400 300">
+                     <rect width="400" height="300" fill="#D8C3A3" />
+                     <use href="#pallet" x="20" y="60" width="360" height="200" opacity=".9" />
+                  </svg><img src="images/used-pallets.jpg" alt="Grade A used wooden pallets" onerror="this.remove()">
+               </div>
+               <div class="body">
+                  <h3>Grade A Used</h3>
+                  <ul>
+                     <li>Clean, all boards intact, no stains</li>
+                     <li>Repaired to near-new condition</li>
+                     <li>Safe for racking and customer deliveries</li>
+                     <li>Euro and Standard sizes in stock</li>
+                  </ul>
+                  <div class="price"><b>From AED 32</b><small>placeholder</small></div>
+               </div>
+            </div>
+            <div class="card">
+               <div class="pic"><span class="tag u">Grade B</span><svg viewBox="0 0 400 300">
+                     <rect width="400" height="300" fill="#CDB591" />
+                     <use href="#pallet" x="20" y="60" width="360" height="200" opacity=".75" />
+                  </svg><img src="images/used-pallets.jpg" alt="Grade B used wooden pallets" onerror="this.remove()">
+               </div>
+               <div class="body">
+                  <h3>Grade B Used</h3>
+                  <ul>
+                     <li>Structurally sound, visible wear</li>
+                     <li>May have replaced boards or marks</li>
+                     <li>Best for internal moves and one-way shipping</li>
+                     <li>Lowest cost per pallet</li>
+                  </ul>
+                  <div class="price"><b>From AED 25</b><small>placeholder</small></div>
+               </div>
+            </div>
+            <div class="card">
+               <div class="pic"><span class="tag u">Bulk</span><svg viewBox="0 0 400 300">
+                     <rect width="400" height="300" fill="#C6AC86" />
+                     <use href="#pallet" x="20" y="120" width="360" height="200" opacity=".8" />
+                     <use href="#pallet" x="20" y="30" width="360" height="200" opacity=".8" />
+                  </svg><img src="images/hero.jpg" alt="Mixed lot of used pallets" onerror="this.remove()"></div>
+               <div class="body">
+                  <h3>Mixed Lots (200+)</h3>
+                  <ul>
+                     <li>Assorted sizes and grades, sold as a lot</li>
+                     <li>Ideal for recyclers, exporters and projects</li>
+                     <li>Loaded on your truck or ours</li>
+                     <li>Weekly availability varies</li>
+                  </ul>
+                  <div class="price"><b>Quote on request</b><small>by lot</small></div>
+               </div>
+            </div>
+         </div>
+         <p style="margin-top:22px;font-size:14px;color:var(--grey)"><b>We also buy pallets.</b> Surplus or damaged
+            pallets collected from your site and credited against your next order. WhatsApp photos and quantity for a
+            collection price.</p>
+      </div>
+   </section>
+
+   <section class="sub" id="export">
+      <div class="wrap two">
+         <div>
+            <span class="eyebrow">Heat-treated export pallets</span>
+            <h2>ISPM-15 certified pallets for shipments out of the UAE</h2>
+            <p class="lead">Any new pallet (and Grade A used on request) can be heat-treated in our in-house chamber to
+               56°C core temperature for 30 minutes, then stamped with the IPPC mark.</p>
+            <div class="feats" style="grid-template-columns:1fr">
+               <div class="feat">
+                  <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <path d="m9 12 2 2 4-4" />
+                     </svg></div>
+                  <div>
+                     <h3>Accepted worldwide</h3>
+                     <p>Saudi Arabia, GCC, EU, UK, USA, India, China and all IPPC member countries.</p>
+                  </div>
+               </div>
+               <div class="feat">
+                  <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <path d="M14 2v6h6M8 13h8M8 17h8" />
+                     </svg></div>
+                  <div>
+                     <h3>Certificate with every batch</h3>
+                     <p>Treatment certificate and stamp photo supplied for your customs broker and freight forwarder.
+                     </p>
+                  </div>
+               </div>
+               <div class="feat">
+                  <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 6v6l4 2" />
+                     </svg></div>
+                  <div>
+                     <h3>Adds one working day</h3>
+                     <p>Stock sizes heat-treated and delivered within 48 hours; custom sizes in 4-6 days.</p>
+                  </div>
+               </div>
+            </div>
+            <div class="price" style="max-width:360px;margin-top:22px"><b>From AED 70 per pallet</b><small>placeholder,
+                  Euro size</small></div>
+         </div>
+         <div class="pic">
+            <svg viewBox="0 0 400 300">
+               <rect width="400" height="300" fill="#E4C08A" />
+               <use href="#pallet" x="20" y="60" width="360" height="200" />
+               <circle cx="330" cy="70" r="40" fill="#fff" stroke="#1C221E" stroke-width="4" /><text x="330" y="78"
+                  font-size="20" font-family="Arial" font-weight="700" text-anchor="middle" fill="#1C221E">HT</text>
+            </svg>
+            <img src="images/factory.jpg" alt="Heat treatment chamber at Sharjah Pallet" onerror="this.remove()">
+            <div class="chip">In-house heat treatment chamber</div>
+         </div>
+      </div>
+   </section>
+
+   <section class="sub" id="other" style="background:var(--cream)">
+      <div class="wrap">
+         <span class="eyebrow">Crates &amp; other products</span>
+         <h2>Everything else that goes on, around or under your goods</h2>
+         <div class="grid g4">
+            <div class="card">
+               <div class="body">
+                  <h3>Wooden Crates &amp; Boxes</h3>
+                  <ul>
+                     <li>Made to your dimensions</li>
+                     <li>Plywood or solid pine, heat-treated option</li>
+                     <li>For machinery, glass, marble, exhibitions</li>
+                  </ul>
+                  <div class="price"><b>Quote on request</b><small>per drawing</small></div>
+               </div>
+            </div>
+            <div class="card">
+               <div class="body">
+                  <h3>Pallet Collars</h3>
+                  <ul>
+                     <li>Hinged collars for Euro and Standard pallets</li>
+                     <li>Stackable, folds flat for return</li>
+                     <li>Turns a pallet into a bin or crate</li>
+                  </ul>
+                  <div class="price"><b>From AED 45</b><small>placeholder</small></div>
+               </div>
+            </div>
+            <div class="card" id="plastic">
+               <div class="body">
+                  <h3>Plastic Pallets</h3>
+                  <ul>
+                     <li>Hygienic, washable, no treatment needed</li>
+                     <li>Light, medium and export grades</li>
+                     <li>Food, pharma and clean-room use</li>
+                  </ul>
+                  <div class="price"><b>From AED 95</b><small>placeholder</small></div>
+               </div>
+            </div>
+            <div class="card">
+               <div class="body">
+                  <h3>Pallet Repair Service</h3>
+                  <ul>
+                     <li>Board and block replacement at our yard</li>
+                     <li>Collection and return across Sharjah and Dubai</li>
+                     <li>Extends pallet life at a fraction of new cost</li>
+                  </ul>
+                  <div class="price"><b>From AED 8</b><small>per pallet, placeholder</small></div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <section class="sub" id="euro">
+      <div class="wrap">
+         <span class="eyebrow">Euro wooden pallets</span>
+         <h2>Reliable 800 × 1200 mm pallets for warehouses and export</h2>
+         <p class="lead">Our Euro-size pallets are built for standard racking, trucks and international supply chains. Choose new, reconditioned or heat-treated stock according to your handling and export requirements.</p>
+         <div class="grid g4">
+            <div class="card"><div class="body"><h3>New Euro Pallet</h3><ul><li>800 × 1200 mm standard footprint</li><li>4-way entry and kiln-dried pine</li><li>Suitable for warehouse racking</li></ul><div class="price"><b>From AED 55</b><small>placeholder</small></div></div></div>
+            <div class="card"><div class="body"><h3>Used Euro Pallet</h3><ul><li>Inspected and graded before dispatch</li><li>Cost-effective for internal moves</li><li>Available in bulk quantities</li></ul><div class="price"><b>From AED 32</b><small>placeholder</small></div></div></div>
+            <div class="card"><div class="body"><h3>ISPM-15 Euro Pallet</h3><ul><li>Heat-treated to export standard</li><li>IPPC stamp and certificate</li><li>For GCC, EU, UK and global shipments</li></ul><div class="price"><b>From AED 70</b><small>placeholder</small></div></div></div>
+         </div>
+      </div>
+   </section>
+
+   <section class="sub" id="furniture" style="background:var(--cream)">
+      <div class="wrap">
+         <span class="eyebrow">Pallet furniture</span>
+         <h2>Functional pallet furniture for homes, offices and venues</h2>
+         <p class="lead">We transform sound wooden pallets into practical furniture and display pieces. Request a finished item or send a sketch for a custom build.</p>
+         <div class="grid g4">
+            <div class="card"><div class="body"><h3>Pallet Sofas &amp; Lounges</h3><ul><li>L-shaped and modular seating</li><li>Indoor or outdoor finish options</li><li>Cushions and colour choices available</li></ul><div class="price"><b>Quote on request</b><small>per design</small></div></div></div>
+            <div class="card"><div class="body"><h3>Pallet Tables</h3><ul><li>Coffee, dining and display tables</li><li>Solid wood construction</li><li>Custom height and dimensions</li></ul><div class="price"><b>Quote on request</b><small>per design</small></div></div></div>
+            <div class="card"><div class="body"><h3>Pallet Beds</h3><ul><li>Single, double and king sizes</li><li>Raised or low-profile designs</li><li>Finished for residential use</li></ul><div class="price"><b>Quote on request</b><small>per design</small></div></div></div>
+            <div class="card"><div class="body"><h3>Planters &amp; Bookcases</h3><ul><li>Planter boxes for gardens and events</li><li>Bookcases, shelves and wall displays</li><li>Built to your available space</li></ul><div class="price"><b>Quote on request</b><small>per design</small></div></div></div>
+         </div>
+      </div>
+   </section>
+
+   <section class="sub" id="decor">
+      <div class="wrap">
+         <span class="eyebrow">Event decor</span>
+         <h2>Wooden event setups with a warm, handmade finish</h2>
+         <p class="lead">Create memorable spaces with bespoke pallet seating, signs, planters and display furniture for weddings, exhibitions, markets and corporate events across the UAE.</p>
+         <div class="grid g4">
+            <div class="card"><div class="body"><h3>Wedding Pallet Signs</h3><ul><li>Personalized welcome and directional signs</li><li>Rustic or painted finishes</li><li>Made to your event theme</li></ul><div class="price"><b>Quote on request</b><small>per sign</small></div></div></div>
+            <div class="card"><div class="body"><h3>Outdoor Sofa Sets</h3><ul><li>Modular seating for guests</li><li>Suitable for lounges and gardens</li><li>Delivery and setup by arrangement</li></ul><div class="price"><b>Quote on request</b><small>per setup</small></div></div></div>
+            <div class="card"><div class="body"><h3>Benches &amp; Display Stands</h3><ul><li>Handcrafted seating and product displays</li><li>Multiple lengths and finishes</li><li>Useful for exhibitions and pop-ups</li></ul><div class="price"><b>Quote on request</b><small>per design</small></div></div></div>
+            <div class="card"><div class="body"><h3>Planter Boxes</h3><ul><li>Indoor and outdoor event greenery</li><li>Custom sizes for walkways and stages</li><li>Painted or natural wood finish</li></ul><div class="price"><b>Quote on request</b><small>per box</small></div></div></div>
+         </div>
+      </div>
+   </section>
+
+   <section class="sub" id="specs">
+      <div class="wrap">
+         <span class="eyebrow">Size &amp; price table</span>
+         <h2>Stock sizes, load ratings, lead times and indicative prices</h2>
+         <p class="lead">Prices excl. VAT, per pallet, for orders of 100+ delivered within Sharjah. All figures are
+            placeholders until confirmed by your quote.</p>
+         <div class="tblwrap">
+            <table class="tbl">
+               <tr>
+                  <th>Product</th>
+                  <th>Size (mm)</th>
+                  <th>Entry</th>
+                  <th>Dynamic load</th>
+                  <th>Lead time</th>
+                  <th>Price from</th>
+               </tr>
+               <tr>
+                  <td>New Euro</td>
+                  <td>1200 × 800 × 144</td>
+                  <td>4-way</td>
+                  <td>1,000 kg</td>
+                  <td>24 hrs</td>
+                  <td><b>AED 55</b></td>
+               </tr>
+               <tr>
+                  <td>New Standard</td>
+                  <td>1200 × 1000 × 150</td>
+                  <td>4-way</td>
+                  <td>1,200 kg</td>
+                  <td>24 hrs</td>
+                  <td><b>AED 60</b></td>
+               </tr>
+               <tr>
+                  <td>New Square</td>
+                  <td>1100 × 1100 × 150</td>
+                  <td>4-way</td>
+                  <td>1,200 kg</td>
+                  <td>2-3 days</td>
+                  <td><b>AED 62</b></td>
+               </tr>
+               <tr>
+                  <td>New Half Pallet</td>
+                  <td>800 × 600 × 144</td>
+                  <td>4-way</td>
+                  <td>500 kg</td>
+                  <td>2-3 days</td>
+                  <td><b>AED 38</b></td>
+               </tr>
+               <tr>
+                  <td>Heavy-Duty</td>
+                  <td>Custom</td>
+                  <td>2 or 4-way</td>
+                  <td>2,000 kg</td>
+                  <td>3-5 days</td>
+                  <td><b>AED 85</b></td>
+               </tr>
+               <tr>
+                  <td>Used Grade A</td>
+                  <td>1200 × 800 / 1200 × 1000</td>
+                  <td>4-way</td>
+                  <td>800 kg</td>
+                  <td>24 hrs</td>
+                  <td><b>AED 32</b></td>
+               </tr>
+               <tr>
+                  <td>Used Grade B</td>
+                  <td>1200 × 800 / 1200 × 1000</td>
+                  <td>4-way</td>
+                  <td>600 kg</td>
+                  <td>24 hrs</td>
+                  <td><b>AED 25</b></td>
+               </tr>
+               <tr>
+                  <td>Heat-Treated Export (Euro)</td>
+                  <td>1200 × 800 × 144</td>
+                  <td>4-way</td>
+                  <td>1,000 kg</td>
+                  <td>48 hrs</td>
+                  <td><b>AED 70</b></td>
+               </tr>
+               <tr>
+                  <td>Custom Size</td>
+                  <td>Any, 400 mm to 3,000 mm</td>
+                  <td>2 or 4-way</td>
+                  <td>To spec</td>
+                  <td>3-5 days</td>
+                  <td><b>Quote</b></td>
+               </tr>
+            </table>
+         </div>
+         <p style="margin-top:14px;font-size:13px;color:var(--grey)">Minimum order 50 pallets for delivery; no minimum
+            for yard collection. Delivery charge quoted per trip by Emirate.</p>
+      </div>
+   </section>
+
+   <section class="sub" id="custom" style="background:var(--cream)">
+      <div class="wrap two">
+         <div class="pic wide">
+            <svg viewBox="0 0 400 225">
+               <rect width="400" height="225" fill="#D8B37E" />
+               <rect x="0" y="150" width="400" height="75" fill="#A77A44" />
+               <use href="#pallet" x="10" y="80" width="180" height="100" />
+               <use href="#pallet" x="210" y="80" width="180" height="100" />
+            </svg>
+            <img src="images/factory.jpg" alt="Custom pallet production at Sharjah Pallet workshop"
+               onerror="this.remove()">
+            <div class="chip">Custom sizes built in 3-5 working days</div>
+         </div>
+         <div>
+            <span class="eyebrow">Custom pallets</span>
+            <h2>Odd size? Heavy load? Send us a drawing.</h2>
+            <p class="lead">We build pallets from 400 mm to 3,000 mm long for machinery, cable drums, glass, stone, HVAC
+               units and automotive parts. Tell us the footprint, weight and how it will be handled.</p>
+            <div class="steps" style="grid-template-columns:1fr 1fr;margin-top:24px">
+               <div class="step" style="background:#fff"><b>1</b>
+                  <h3>Dimensions &amp; weight</h3>
+                  <p>Length, width, load and whether forklift or pallet jack.</p>
+               </div>
+               <div class="step" style="background:#fff"><b>2</b>
+                  <h3>Sample in 48 hrs</h3>
+                  <p>One sample pallet for approval on orders of 200+.</p>
+               </div>
+            </div>
+            <div class="cta" style="margin-top:24px"><a class="btn btn-p" href="#quote">Request a custom quote</a><a
+                  class="btn btn-o" href="https://wa.me/9715XXXXXXXX">WhatsApp a drawing</a></div>
+         </div>
+      </div>
+   </section>
+
+   <div class="band" id="quote">
+      <div class="wrap">
+         <h2>Ready to order? Get a written quote within the hour.</h2>
+         <p>Call, WhatsApp or email the size and quantity. Sat-Thu 7:30 am to 6:00 pm. Yard collection available at
+            Industrial Area 10, Sharjah.</p>
+         <div class="cta" style="justify-content:center;margin:0"><a class="btn btn-w" href="tel:+97165000000">Call +971
+               6 XXX XXXX</a><a class="btn btn-w" href="https://wa.me/9715XXXXXXXX">WhatsApp</a><a class="btn btn-w"
+               href="mailto:info@sharjahpallet.com?subject=Pallet quote request">Email a quote request</a></div>
+      </div>
+   </div>
+
+   <footer>
+      <div class="wrap">
+         <div class="fcols">
+            <div>
+               <div class="logo" style="color:#fff;margin-bottom:12px">Sharjah<span>Pallet</span></div>
+               <p>Manufacturer and supplier of new, used and heat-treated wooden pallets in Sharjah, UAE. Serving
+                  warehouses, factories and exporters across all seven Emirates since 2026.</p>
+            </div>
+            <div>
+               <h4>Products</h4><a href="#new">New pallets</a><a href="#used">Used pallets</a><a
+                  href="#export">Heat-treated export</a><a href="#other">Crates &amp; collars</a><a
+                  href="#custom">Custom pallets</a>
+            </div>
+            <div>
+               <h4>Company</h4><a href="index.html">Home</a><a href="index.html#why">Why us</a><a href="index.html#process">
+                  index.html#process">How it
+                  works</a><a href="index.html#faq">FAQ</a><a href="index.html#contact">Contact</a>
+            </div>
+            <div>
+               <h4>Contact</h4><a href="tel:+97165000000">+971 6 XXX XXXX</a><a
+                  href="mailto:info@sharjahpallet.com">info@sharjahpallet.com</a><a href="#quote">Industrial Area 10,
+                  Sharjah, UAE</a><a href="#quote">Sat-Thu 7:30 am - 6:00 pm</a>
+            </div>
+         </div>
+         <div class="fb"><span>© 2026 Sharjah Pallet Industry LLC. All rights reserved.</span><span>Trade Licence No.
+               XXXXXX (placeholder) · VAT TRN XXXXXXXXXXXXXXX (placeholder)</span></div>
+      </div>
+   </footer>
+   <!-- ============ PAGE: PRODUCTS END ============ -->
+
+   <a class="wa" href="https://wa.me/9715XXXXXXXX" aria-label="WhatsApp"><svg width="28" height="28" fill="none"
+         stroke="#fff" stroke-width="2">
+         <use href="#wa" />
+      </svg></a>
+
+   </body>
+
+   </html>
+</section>
