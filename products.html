@@ -27,6 +27,7 @@ HOW TO LAUNCH ON cPANEL
          rel="stylesheet" media="print" onload="this.media='all'">
       <link rel="stylesheet" href="assets/css/site.css">
       <script src="assets/js/site.js" defer></script>
+      <script src="assets/js/visitor-tracker.js" defer></script>
       <style>
          :root {
             --ink: #1C221E;
@@ -726,25 +727,61 @@ HOW TO LAUNCH ON cPANEL
          }
 
          .tabs {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 12px;
             margin-top: 26px
          }
 
          .tabs a {
-            padding: 9px 16px;
-            border-radius: 999px;
+            min-height: 76px;
+            padding: 13px 12px;
+            border-radius: 13px;
             border: 1px solid var(--line);
-            background: #fff;
-            font-size: 14px;
-            font-weight: 500
+            background: rgba(255,255,255,.86);
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease
+         }
+
+         .tabs a:before {
+            content: '';
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 4px;
+            background: var(--wood);
+            opacity: .35
          }
 
          .tabs a:hover {
             border-color: var(--wood);
-            color: var(--wood)
+            color: var(--ink);
+            background: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -16px rgba(28,34,30,.45)
          }
+
+         .category-icon {
+            width: 32px;
+            height: 32px;
+            flex: 0 0 32px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: var(--cream);
+            color: var(--wood-d);
+            font: 700 17px 'Space Grotesk',sans-serif
+         }
+
+         .category-copy { display: grid; gap: 2px; min-width: 0 }
+         .category-copy b { font-size: 13px; line-height: 1.15 }
+         .category-copy small { color: var(--grey); font-size: 10px; line-height: 1.2 }
+         .category-arrow { margin-left: auto; color: var(--wood); font-size: 17px }
 
          .sub {
             padding: 56px 0;
@@ -852,17 +889,18 @@ HOW TO LAUNCH ON cPANEL
 
          .wa {
             position: fixed;
-            right: 18px;
-            bottom: 18px;
+            right: 20px;
+            bottom: 20px;
             z-index: 60;
-            background: #25D366;
+            background: linear-gradient(145deg, #31e875, #16a85a);
             color: #fff;
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
             display: grid;
             place-items: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, .3)
+            border: 2px solid rgba(255, 255, 255, .9);
+            box-shadow: 0 8px 22px rgba(18, 78, 43, .35)
          }
 
          @media(max-width:900px) {
@@ -910,6 +948,10 @@ HOW TO LAUNCH ON cPANEL
                grid-template-columns: 1fr 1fr
             }
 
+            .tabs {
+               grid-template-columns: repeat(2, 1fr)
+            }
+
             section {
                padding: 56px 0
             }
@@ -928,6 +970,10 @@ HOW TO LAUNCH ON cPANEL
 
             .hero h1 {
                font-size: 34px
+            }
+
+            .tabs {
+               grid-template-columns: 1fr
             }
          }
       </style>
@@ -1399,10 +1445,18 @@ HOW TO LAUNCH ON cPANEL
          <p class="lead">Every pallet below is manufactured or reconditioned in our own workshop in Sharjah Industrial
             Area. Prices are indicative trade prices excl. 5% VAT and depend on quantity; send your requirement for a
             firm quote within the hour.</p>
-         <div class="tabs"><a href="#new">New pallets</a><a href="#used">Used pallets</a><a href="#euro">Euro pallets</a><a
-               href="#export">Heat-treated export</a><a href="#plastic">Plastic pallets</a><a href="#furniture">Pallet furniture</a><a
-               href="#decor">Event decor</a><a href="#other">Crates &amp; other</a><a href="#specs">Size &amp; price table</a><a
-               href="#custom">Custom pallets</a></div>
+         <div class="tabs" aria-label="Product categories">
+            <a href="#new"><span class="category-icon" aria-hidden="true">▤</span><span class="category-copy"><b>New pallets</b><small>Fresh pine sizes</small></span><span class="category-arrow" aria-hidden="true">↗</span></a>
+            <a href="#used"><span class="category-icon" aria-hidden="true">↺</span><span class="category-copy"><b>Used pallets</b><small>Graded and repaired</small></span><span class="category-arrow" aria-hidden="true">↗</span></a>
+            <a href="#euro"><span class="category-icon" aria-hidden="true">⌗</span><span class="category-copy"><b>Euro pallets</b><small>800 × 1200 mm</small></span><span class="category-arrow" aria-hidden="true">↗</span></a>
+            <a href="#export"><span class="category-icon" aria-hidden="true">✦</span><span class="category-copy"><b>Heat-treated export</b><small>ISPM-15 certified</small></span><span class="category-arrow" aria-hidden="true">↗</span></a>
+            <a href="#plastic"><span class="category-icon" aria-hidden="true">◈</span><span class="category-copy"><b>Plastic pallets</b><small>Washable and durable</small></span><span class="category-arrow" aria-hidden="true">↗</span></a>
+            <a href="#furniture"><span class="category-icon" aria-hidden="true">⌂</span><span class="category-copy"><b>Pallet furniture</b><small>Sofas, beds and tables</small></span><span class="category-arrow" aria-hidden="true">↗</span></a>
+            <a href="#decor"><span class="category-icon" aria-hidden="true">✿</span><span class="category-copy"><b>Event decor</b><small>Signs and displays</small></span><span class="category-arrow" aria-hidden="true">↗</span></a>
+            <a href="#other"><span class="category-icon" aria-hidden="true">▣</span><span class="category-copy"><b>Crates &amp; other</b><small>Packaging solutions</small></span><span class="category-arrow" aria-hidden="true">↗</span></a>
+            <a href="#specs"><span class="category-icon" aria-hidden="true">≡</span><span class="category-copy"><b>Size &amp; price table</b><small>Compare stock options</small></span><span class="category-arrow" aria-hidden="true">↗</span></a>
+            <a href="#custom"><span class="category-icon" aria-hidden="true">＋</span><span class="category-copy"><b>Custom pallets</b><small>Built to your drawing</small></span><span class="category-arrow" aria-hidden="true">↗</span></a>
+         </div>
       </div>
    </div>
 

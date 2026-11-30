@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Sharjah Pallet</title>
+  <meta name="description" content="Sharjah Pallet sales and UAE eInvoicing readiness dashboard.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/dashboard.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <header id="shared-header"></header>
+  <main class="dash-shell">
+    <div class="wrap">
+      <div class="dash-head">
+        <div>
+          <span class="eyebrow">Operations dashboard</span>
+          <h1>Sales, invoices &amp; eInvoicing readiness</h1>
+          <p class="lead">Prepare tax invoices, track customer balances and organise the data needed for UAE eInvoicing onboarding.</p>
+        </div>
+        <div class="head-actions"><button class="btn btn-p" id="newInvoiceBtn">+ New invoice</button><button class="btn btn-o" id="printBtn">Print view</button></div>
+      </div>
+
+      <div class="legal-notice"><strong>UAE compliance note:</strong> this dashboard creates local invoice drafts and does not itself transmit a structured eInvoice to the FTA. UAE eInvoicing requires an Accredited Service Provider (ASP); confirm your onboarding date, invoice fields and tax treatment with your accountant or ASP.</div>
+
+      <section class="metric-grid" aria-label="Invoice summary">
+        <article class="metric-card"><span>Total invoiced</span><strong id="metricTotal">AED 0.00</strong><small>Current workspace</small></article>
+        <article class="metric-card"><span>VAT collected</span><strong id="metricVat">AED 0.00</strong><small>5% standard-rate default</small></article>
+        <article class="metric-card"><span>Outstanding</span><strong id="metricOutstanding">AED 0.00</strong><small>Unpaid invoice balance</small></article>
+        <article class="metric-card"><span>Readiness</span><strong id="metricReady">2/5</strong><small>Complete your setup checklist</small></article>
+      </section>
+
+      <section class="panel visitor-panel"><div class="panel-head"><div><span class="eyebrow">Visitor activity</span><h2>Recent website visitors</h2><p class="panel-note">Stored in this browser. City and country require the optional IP-location lookup.</p></div><div class="list-tools"><input id="visitorSearch" placeholder="Search city, country or page" aria-label="Search visitors"><button class="btn btn-o" id="clearVisitorsBtn" type="button">Clear log</button></div></div><div class="table-wrap"><table class="invoice-table visitor-table"><thead><tr><th>Date &amp; time</th><th>Location</th><th>Page</th><th>Timezone</th><th>Device</th></tr></thead><tbody id="visitorRows"></tbody></table></div><div class="empty-state" id="visitorEmptyState">No visitor activity recorded in this browser yet.</div></section>
+
+      <div class="dashboard-grid">
+        <section class="panel invoice-panel" id="invoiceWorkspace">
+          <div class="panel-head"><div><span class="eyebrow">Invoice workspace</span><h2>Create tax invoice draft</h2></div><span class="status-pill draft">Draft</span></div>
+          <form id="invoiceForm">
+            <div class="form-grid three">
+              <label>Invoice number<input name="invoiceNumber" value="SP-2026-0001" required></label>
+              <label>Issue date<input type="date" name="issueDate" required></label>
+              <label>Due date<input type="date" name="dueDate" required></label>
+            </div>
+            <div class="form-grid two">
+              <fieldset><legend>Supplier details</legend><label>Legal name<input name="supplierName" value="Sharjah Pallet Industry LLC" required></label><label>TRN<input name="supplierTrn" placeholder="100000000000003" pattern="[0-9]{15}" title="Enter the 15-digit UAE TRN"></label><label>Address<textarea name="supplierAddress" rows="2">Al Saja'a Industrial Area, Sharjah, UAE</textarea></label></fieldset>
+              <fieldset><legend>Buyer details</legend><label>Buyer legal name<input name="buyerName" placeholder="Customer legal name" required></label><label>Buyer TRN<input name="buyerTrn" placeholder="15-digit TRN if applicable" pattern="[0-9]{15}"></label><label>Buyer address<textarea name="buyerAddress" rows="2" placeholder="Customer billing address"></textarea></label></fieldset>
+            </div>
+            <div class="form-grid three compact"><label>Currency<select name="currency"><option>AED</option><option>USD</option><option>EUR</option></select></label><label>Supply category<select name="supplyCategory"><option>Standard-rated supply</option><option>Zero-rated supply</option><option>Exempt supply</option><option>Out of scope / review</option></select></label><label>Place of supply<input name="placeOfSupply" value="United Arab Emirates"></label></div>
+            <div class="line-editor"><div class="line-head"><h3>Line items</h3><button type="button" class="text-btn" id="addLineBtn">+ Add line</button></div><div id="lineItems"></div></div>
+            <div class="invoice-total"><div><span>Subtotal</span><strong id="subtotalValue">AED 0.00</strong></div><div><span>VAT rate</span><select id="vatRate" aria-label="VAT rate"><option value="5">5%</option><option value="0">0%</option></select></div><div><span>VAT amount</span><strong id="vatValue">AED 0.00</strong></div><div class="grand"><span>Total due</span><strong id="totalValue">AED 0.00</strong></div></div>
+            <div class="form-actions"><button type="submit" class="btn btn-p">Save draft</button><button type="button" class="btn btn-o" id="clearFormBtn">Clear</button><span id="formMessage" role="status"></span></div>
+          </form>
+        </section>
+
+        <aside class="side-stack">
+          <section class="panel readiness-panel"><div class="panel-head"><div><span class="eyebrow">Compliance centre</span><h2>Readiness checklist</h2></div><span class="readiness-badge" id="readinessBadge">2/5</span></div><div class="progress"><span id="readinessProgress"></span></div><label class="check-row"><input type="checkbox" data-check="profile"> Business profile and legal name confirmed</label><label class="check-row"><input type="checkbox" data-check="trn"> TRN and TIN recorded</label><label class="check-row"><input type="checkbox" data-check="asp"> Accredited Service Provider selected</label><label class="check-row"><input type="checkbox" data-check="erp"> Accounting/ERP data mapping reviewed</label><label class="check-row"><input type="checkbox" data-check="testing"> Test exchange and onboarding completed</label><a class="small-link" href="https://mof.gov.ae/en/about-us/initiatives/einvoicing/" target="_blank" rel="noopener">Open official MoF eInvoicing guidance ↗</a></section>
+          <section class="panel timeline-panel"><div class="panel-head"><div><span class="eyebrow">Rollout planner</span><h2>Key dates</h2></div></div><div class="timeline"><div><b>1 Jul 2026</b><span>Voluntary onboarding and pilot phase</span></div><div><b>1 Jan 2027</b><span>Mandatory go-live for businesses with revenue ≥ AED 50m</span></div><div><b>1 Jul 2027</b><span>Mandatory go-live for businesses below AED 50m</span></div><div><b>1 Oct 2027</b><span>Government entity implementation date</span></div></div></section>
+        </aside>
+      </div>
+
+      <section class="panel invoice-list-panel"><div class="panel-head"><div><span class="eyebrow">Invoice register</span><h2>Recent invoices</h2></div><div class="list-tools"><input id="invoiceSearch" placeholder="Search invoice or buyer" aria-label="Search invoices"><select id="statusFilter" aria-label="Filter invoice status"><option value="all">All statuses</option><option value="Draft">Draft</option><option value="Sent">Sent</option><option value="Paid">Paid</option></select></div></div><div class="table-wrap"><table class="invoice-table"><thead><tr><th>Invoice</th><th>Buyer</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody id="invoiceRows"></tbody></table></div><div class="empty-state" id="emptyState">No invoices yet. Create your first draft above.</div></section>
+
+      <section class="panel guidance-panel"><div><span class="eyebrow">Important distinction</span><h2>Draft tax invoice vs structured eInvoice</h2><p>The UAE Ministry of Finance defines an eInvoice as structured invoice data exchanged electronically and reported through the eInvoicing framework. A PDF, Word document, image, scanned copy or email attachment is not an eInvoice. This dashboard helps you prepare and validate business data; connect an accredited ASP before relying on it for statutory transmission.</p></div><a class="btn btn-o" href="https://mof.gov.ae/en/about-us/initiatives/einvoicing/" target="_blank" rel="noopener">View official requirements</a></section>
+    </div>
+  </main>
+  <footer id="shared-footer"></footer>
+</body>
+</html>
